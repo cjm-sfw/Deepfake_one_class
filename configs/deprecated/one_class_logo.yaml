@@ -1,0 +1,90 @@
+dataset:
+  audio_feat_folder: data/audio_features
+  audio_input_dim: 768
+  balanced_sampling: true
+  beats_noise_std: 0.02
+  crop_ratio: null
+  default_fps: null
+  downsample_rate: 1
+  feat_folder: data/features
+  feat_stride: 1
+  file_ext: .npy
+  file_prefix: null
+  force_upsampling: false
+  input_dim: 1024
+  json_file: data/annotations/mvad_train_logo.json
+  max_seq_len: 64
+  num_classes: 4
+  num_frames: 16
+  trunc_thresh: 0.5
+  val_json_file: data/annotations/mvad_val_logo.json
+dataset_name: mvad_oneclass
+devices:
+- cuda:0
+loader:
+  balanced_sampling: true
+  batch_size: 64
+  num_workers: 8
+model:
+  audio_input_dim: 768
+  backbone_arch:
+  - 2
+  - 2
+  - 5
+  backbone_type: convTransformer
+  embd_dim: 512
+  embd_kernel_size: 3
+  embd_with_ln: true
+  fpn_dim: 512
+  fpn_start_level: 0
+  input_dim: 1024
+  max_seq_len: 64
+  n_head: 4
+  n_mha_win_size: -1
+  scale_factor: 2
+  use_abs_pe: true
+  use_rel_pe: false
+model_name: OneClassAIGCDetector
+opt:
+  epochs: 5
+  learning_rate: 0.001
+  momentum: 0.9
+  restart_T_0: 8
+  restart_T_mult: 2
+  schedule_gamma: 0.1
+  schedule_steps: []
+  schedule_type: cosine_restart
+  type: AdamW
+  warmup: true
+  warmup_epochs: 3
+  weight_decay: 0.05
+test_cfg:
+  duration_thresh: 0.05
+  ext_score_file: null
+  iou_threshold: 0.1
+  max_seg_num: 1000
+  min_score: 0.01
+  multiclass_nms: true
+  nms_method: soft
+  nms_sigma: 0.5
+  pre_nms_thresh: 0.001
+  pre_nms_topk: 5000
+  voting_thresh: 0.75
+train_cfg:
+  center_loss_weight: 0.1
+  center_momentum: 0.99
+  center_sample: radius
+  center_sample_radius: 1.5
+  clip_grad_l2norm: 1.0
+  dropout: 0.2
+  droppath: 0.1
+  head_empty_cls: []
+  init_loss_norm: 2000
+  label_smoothing: 0.0
+  projection_dim: 128
+  sad_eta: 1.0
+  sad_margin: 5.0
+  use_amp: false
+  use_duration_pe: true
+train_split: train
+val_split: val

@@ -1,0 +1,26 @@
+# Core
+torch>=2.0
+numpy>=1.21.0
+pyyaml>=6.0
+tensorboard>=2.12.0
+
+# Metrics & data processing
+scikit-learn>=1.0.0
+pandas>=1.3.0
+tqdm>=4.64.0
+einops>=0.6.0
+easydict
+
+# Training / inference
+matplotlib
+scipy
+transformers>=4.30.0
+
+# Audio processing (for feature extraction)
+torchaudio>=2.0.0
+librosa>=0.10.0
+soundfile>=0.12.0
+
+# Video processing (for feature extraction)
+av>=10.0.0
+decord>=0.6.0

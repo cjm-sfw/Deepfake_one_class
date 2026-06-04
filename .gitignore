@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model checkpoints (large binary files)
+ckpt/
+*.pth.tar
+*.pth
+*.pt
+
+# Generated submission outputs
+submissions/
+submissions_*/
+
+# Generated visualizations
+visualizations/
+
+# TensorBoard logs
+logs/
+*.tfevents.*
+
+# Generated feature data (re-run extract scripts)
+data/features
+data/audio_features
+*.npy
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
